@@ -45,3 +45,69 @@ Considere o *ERD* visto na imagem abaixo para programar a *API REST* que atender
 ### 3) O combo criado na questão anterior representa o seletor do *registro mestre*. Quando um curso for selecionado, suas disciplinas (*registros detalhe*) devem ser listadas em um grid, conforme imagem seguinte:
 
 ![Drag Racing](./img/grid.png)
+
+
+---
+
+## Implementação da atividade Mestre-Detalhe
+
+O sistema foi desenvolvido com Next.js, React, TypeScript,
+Tailwind CSS, API REST e PostgreSQL.
+
+### Funcionalidades implementadas
+
+- Listagem dos cursos cadastrados.
+- Seleção de um curso.
+- Consulta das disciplinas vinculadas ao curso selecionado.
+- Exibição das disciplinas em uma tabela.
+- Limpeza da tabela quando nenhum curso está selecionado.
+
+### Preparação do banco de dados
+
+1. Criar no PostgreSQL um banco chamado `mestre_detalhe`.
+2. Executar o arquivo `banco.sql` nesse banco.
+3. Executar o arquivo `dados.sql` para cadastrar os dados iniciais.
+
+### Configuração da conexão
+
+Criar um arquivo `.env.local` na raiz do projeto com:
+
+```env
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD="SUA_SENHA"
+POSTGRES_DB=mestre_detalhe
+```
+
+Substituir `SUA_SENHA` pela senha do PostgreSQL
+configurada no computador.
+
+O arquivo `.env.local` não deve ser enviado ao GitHub.
+
+### Executar a aplicação
+
+No terminal, dentro da pasta do projeto:
+
+```bash
+npm install
+npm run dev
+```
+
+Acessar:
+
+http://localhost:3000
+
+### Endpoints da API REST
+
+- `GET /api/curso` — lista os cursos.
+- `GET /api/disciplinas_por_curso/1` — lista as disciplinas do curso 1.
+- `GET /api/disciplinas_por_curso/2` — lista as disciplinas do curso 2.
+
+### Verificação de compilação
+
+```bash
+npm run build
+```
+
+O projeto foi compilado com sucesso durante os testes.
